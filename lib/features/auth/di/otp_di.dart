@@ -1,0 +1,25 @@
+import 'package:get_it/get_it.dart';
+import 'package:iknow/core/data/i_connection.dart';
+import 'package:iknow/core/data/remote_data_source/remote_connection.dart';
+import 'package:iknow/core/extentions/getit_extension.dart';
+import 'package:iknow/core/services/firebase_auth_service.dart';
+import 'package:iknow/features/auth/domin/repos/i_auth_service.dart';
+import 'package:iknow/features/auth/presentation/manager/otp_manager.dart';
+
+class OTPDi {
+  final sl = GetIt.instance;
+
+  void initDi() {
+    sl.registerSingletonSafely<IConnection>(
+      RemoteConnection(),
+    );
+    sl.registerSingletonSafely<IAuthService>(
+      FirebaseAuthService(),
+    );
+    sl.registerFactorySafely<OTPManager>(
+      () => OTPManager(
+        authService: sl<IAuthService>(),
+      ),
+    );
+  }
+}

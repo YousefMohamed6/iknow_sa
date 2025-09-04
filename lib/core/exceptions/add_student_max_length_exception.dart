@@ -1,0 +1,1 @@
+class AddStudentMaxLengthException implements Exception {}

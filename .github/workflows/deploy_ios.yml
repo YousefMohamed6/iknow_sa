@@ -1,0 +1,50 @@
+name: Deploy Flutter iOS to TestFlight
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          flutter-version: '3.32.0' 
+
+      - name: Install Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4.3' 
+          bundler-cache: true
+
+      - name: Install Fastlane and Pods
+        run: |
+          cd ios
+          gem install bundler
+          bundle install
+
+      - name: Set up App Store Connect API Key
+        env:
+          APP_STORE_CONNECT_KEY: ${{ secrets.APP_STORE_CONNECT_KEY }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+        run: |
+          mkdir -p ios/fastlane
+          echo "$APP_STORE_CONNECT_KEY" > ios/fastlane/AuthKey_${APP_STORE_CONNECT_KEY_ID}.p8
+          cat <<EOT > ios/fastlane/app_store_connect_key.json
+          {
+            "key_id": "$APP_STORE_CONNECT_KEY_ID",
+            "issuer_id": "$APP_STORE_CONNECT_ISSUER_ID",
+            "key_filepath": "AuthKey_${APP_STORE_CONNECT_KEY_ID}.p8"
+          }
+          EOT
+
+      - name: Run Fastlane to deploy to TestFlight
+      - run: fastlane match development

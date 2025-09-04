@@ -1,0 +1,1 @@
+class UnSelectedQuestionException implements Exception {}

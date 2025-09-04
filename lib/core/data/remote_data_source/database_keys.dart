@@ -1,0 +1,29 @@
+abstract class DatabaseKeys {
+  static const String uniqueId = 'id';
+  static const String email = 'email';
+  static const String phone = 'phone';
+  static const String userName = 'username';
+  static const String studentId = "student_id";
+  static const String userId = 'user_id';
+  static const String recipientId = 'recipient_id';
+  static const String parentFirebaseUid = 'parent_firebase_uid';
+  static const String firebaseUid = 'firebase_uid';
+  static const String parentId = 'parent_id';
+  static const String parentUid = 'parent_uid';
+  static const String pParentId = 'p_parent_id';
+  static const String schema = 'public';
+  static const String gradeId = 'grade_id';
+  static const String subjectId = 'subject_id';
+  static const String unitId = 'book_id';
+  static const String questionSetId = 'question_set_id';
+  static const String chatWithPage = 'chat_with_page';
+  static const String startedAt = 'started_at';
+  static const String studentUuid = 'student_uuid';
+  static const String lang = 'lang';
+  static const String kTrialProductId = 'trial';
+  static const String productId = 'product_id';
+  static const String deleteAccountFn = 'delete_parent_and_children';
+  static const String deleteAccountParentId = 'p_parent_id';
+  static const String planId = 'plan_id';
+  static const String text = 'text';
+}

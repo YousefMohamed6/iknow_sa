@@ -1,0 +1,22 @@
+default_platform(:android)
+
+platform :android do
+  desc "Lane for Android App Distribution" 
+  lane :beta do
+    # Clean the Flutter project
+    sh "flutter clean"
+    
+    # Build the APK in release mode
+    sh "flutter build apk --release --no-tree-shake-icons"
+    
+    # Distribute the APK via Firebase
+    firebase_app_distribution(
+      app: ENV["app_id"],
+      firebase_cli_token: ENV["firebase_cli_token"],
+      android_artifact_type: "APK",
+      android_artifact_path: "../build/app/outputs/flutter-apk/app-release.apk",
+      groups: "iknow",
+      release_notes: "New Release",
+    )
+  end
+end

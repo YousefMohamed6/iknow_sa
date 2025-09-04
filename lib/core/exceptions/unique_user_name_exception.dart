@@ -1,0 +1,1 @@
+class UniqueUserNameException implements Exception {}

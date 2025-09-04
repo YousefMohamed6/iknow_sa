@@ -1,0 +1,1 @@
+enum SubscriptionPlatform { android, ios }
